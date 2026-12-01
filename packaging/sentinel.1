@@ -1,0 +1,88 @@
+.TH SENTINEL 1 "November 2026" "Sentinel 0.1.0"
+.SH NAME
+sentinel \- static repository security scanner
+.SH SYNOPSIS
+.B sentinel scan
+.I TARGET
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+Analyze local files or GitHub repositories without executing repository code.
+Potential secrets are redacted. Findings require human review.
+.SH COMMANDS
+.TP
+.B scan TARGET
+Scan a local directory or HTTPS GitHub repository URL.
+.TP
+.B history
+List saved reports.
+.TP
+.B report ID
+View or export a saved report; filter with --category or --path.
+.TP
+.B config
+Show settings. Set a validated JSON value with --key NAME --value VALUE.
+.TP
+.B version
+Print the installed version.
+.TP
+.B update
+Show package update instructions. OSV advisories are queried live.
+.SH SCAN OPTIONS
+.TP
+.B --branch NAME / --commit HASH
+Analyze a committed snapshot. These options are mutually exclusive.
+.TP
+.B --depth N
+Inspect up to N commits, between 1 and 1000.
+Reaching N is normal scope and does not affect the exit status or score.
+.TP
+.B --no-history
+Disable historical source analysis.
+.TP
+.B --no-dependencies
+Disable dependency version parsing and OSV queries.
+.TP
+.B --offline
+Disable OSV queries. GitHub targets still require network access.
+.TP
+.B --format json|html|sarif
+Export a structured report to stdout or --output PATH.
+.TP
+.B --output PATH
+Write an export file; defaults to JSON if --format is omitted.
+.TP
+.B --quiet / --verbose
+Suppress summaries or show more findings.
+.TP
+.B --secrets-only
+Run credential rules only.
+.TP
+.B --no-save
+Skip writing the local state report.
+.TP
+.B --include-vendor
+Include vendor and node_modules in source traversal.
+.TP
+.B --pedantic
+Include constant-return findings.
+.TP
+.B --show-hint
+Include a short masked preview in JSON evidence.
+.SH ENVIRONMENT
+.TP
+.B GITHUB_TOKEN
+Optional GitHub token for private repositories. Never place it in a URL.
+.TP
+.B XDG_CONFIG_HOME
+Configuration base; defaults to ~/.config.
+.TP
+.B XDG_STATE_HOME
+Saved-report base; defaults to ~/.local/state.
+.SH EXIT STATUS
+0: no MEDIUM, HIGH or CRITICAL findings in scope. 1: review required.
+2: execution/configuration error or interruption.
+3: scan incomplete due to a timeout, resource limit, or another failed in-scope check. Inspect partial results and coverage.
+.SH SECURITY
+Static heuristics cannot establish that a repository is safe.
+Online OSV checks send package names and versions, never source content.
+Run unprivileged. Hard CPU, memory and disk isolation requires an external sandbox.

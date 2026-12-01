@@ -1,0 +1,31 @@
+         9150735 function calls (9150734 primitive calls) in 4.848 seconds
+
+   Ordered by: cumulative time
+   List reduced from 124 to 23 due to restriction <23>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.039    0.039    4.848    4.848 engine.py:24(scan)
+    50000    0.097    0.000    2.679    0.000 engine.py:68(consume)
+    50000    0.756    0.000    2.499    0.000 secrets.py:275(scan)
+    50001    0.551    0.000    2.129    0.000 repository.py:277(local_sources)
+  1150002    0.395    0.000    0.838    0.000 {built-in method builtins.any}
+    50000    0.463    0.000    0.463    0.000 {method 'read' of '_io.BufferedReader' objects}
+    50000    0.095    0.000    0.433    0.000 repository.py:389(decode_source)
+    50000    0.017    0.000    0.346    0.000 pathlib.py:583(name)
+    50002    0.051    0.000    0.329    0.000 pathlib.py:569(_tail)
+    50000    0.070    0.000    0.300    0.000 repository.py:390(source)
+    50002    0.045    0.000    0.278    0.000 pathlib.py:407(_load_parts)
+  2600000    0.262    0.000    0.262    0.000 secrets.py:290(<genexpr>)
+    50002    0.091    0.000    0.223    0.000 pathlib.py:387(_parse_path)
+   100000    0.207    0.000    0.207    0.000 {method 'search' of 're.Pattern' objects}
+   300000    0.112    0.000    0.192    0.000 secrets.py:282(<genexpr>)
+    50001    0.025    0.000    0.175    0.000 main.py:253(__init__)
+    50000    0.048    0.000    0.160    0.000 <frozen os>:1060(fdopen)
+    50001    0.108    0.000    0.150    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+    50000    0.129    0.000    0.129    0.000 {built-in method posix.open}
+    50000    0.105    0.000    0.105    0.000 {built-in method _io.open}
+    50002    0.019    0.000    0.104    0.000 {built-in method builtins.next}
+    50000    0.045    0.000    0.085    0.000 repository.py:363(<genexpr>)
+    50002    0.050    0.000    0.080    0.000 pathlib.py:358(__init__)
+
+

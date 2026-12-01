@@ -1,0 +1,22 @@
+{
+  "aws": {"sentinel": ["aws-access-key"], "gitleaks": ["aws-access-token"]},
+  "github": {"sentinel": ["github-token"], "gitleaks": ["github-pat", "github-fine-grained-pat"]},
+  "gitlab": {"sentinel": ["gitlab-token"], "gitleaks": ["gitlab-pat"]},
+  "google": {"sentinel": ["google-api-key"], "gitleaks": ["gcp-api-key"]},
+  "stripe": {"sentinel": ["stripe-secret"], "gitleaks": ["stripe-access-token"]},
+  "telegram": {"sentinel": ["telegram-token"], "gitleaks": ["telegram-bot-api-token"], "extra": ["extra-telegram"]},
+  "slack": {"sentinel": ["slack-token"], "gitleaks": ["slack-bot-token", "slack-user-token", "slack-legacy-token", "slack-legacy-bot-token"]},
+  "sendgrid": {"sentinel": ["sendgrid-token"], "gitleaks": ["sendgrid-api-token"]},
+  "npm": {"sentinel": ["npm-token"], "gitleaks": ["npm-access-token"]},
+  "pypi": {"sentinel": ["pypi-token"], "gitleaks": ["pypi-upload-token"]},
+  "openai": {"sentinel": ["openai-key"], "gitleaks": ["openai-api-key"]},
+  "anthropic": {"sentinel": ["anthropic-key"], "gitleaks": []},
+  "jwt": {"sentinel": ["jwt"], "gitleaks": ["jwt", "jwt-base64"]},
+  "private-key": {"sentinel": ["private-key"], "gitleaks": ["private-key"]},
+  "database": {"sentinel": ["database-credentials"], "gitleaks": []},
+  "generic-hex": {"sentinel": ["hardcoded-credential"], "gitleaks": ["generic-api-key"], "extra": ["extra-credential-hex"]},
+  "generic-base64": {"sentinel": ["hardcoded-credential"], "gitleaks": ["generic-api-key"]},
+  "random-password": {"sentinel": ["hardcoded-credential"], "gitleaks": ["generic-api-key"]},
+  "passphrase": {"sentinel": ["hardcoded-credential"], "gitleaks": ["generic-api-key"]},
+  "low-entropy": {"sentinel": ["hardcoded-credential"], "gitleaks": ["generic-api-key"]}
+}

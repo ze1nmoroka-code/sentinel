@@ -1,0 +1,6 @@
+- id: sentinel-secrets
+  name: Sentinel staged secret scan
+  entry: sentinel scan . --staged --secrets-only --offline --no-save
+  language: python
+  pass_filenames: false
+  stages: [pre-commit]

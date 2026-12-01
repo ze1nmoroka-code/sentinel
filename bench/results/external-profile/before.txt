@@ -1,0 +1,31 @@
+         20261585 function calls (19811234 primitive calls) in 7.705 seconds
+
+   Ordered by: cumulative time
+   List reduced from 137 to 23 due to restriction <23>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.033    0.033    7.705    7.705 engine.py:24(scan)
+    50001    0.466    0.000    5.402    0.000 repository.py:277(local_sources)
+    50050    0.175    0.000    3.209    0.000 pathlib.py:663(relative_to)
+    50000    0.082    0.000    2.270    0.000 engine.py:68(consume)
+    50000    0.632    0.000    2.111    0.000 secrets.py:249(scan)
+    50050    0.065    0.000    1.795    0.000 pathlib.py:690(is_relative_to)
+   300250    0.101    0.000    1.235    0.000 <frozen _collections_abc>:1022(__iter__)
+   250200    0.183    0.000    1.134    0.000 pathlib.py:277(__getitem__)
+   250254    0.191    0.000    1.098    0.000 pathlib.py:437(__str__)
+   250252    0.193    0.000    1.057    0.000 pathlib.py:407(_load_parts)
+   250302    0.138    0.000    0.989    0.000 pathlib.py:551(drive)
+   150100    0.079    0.000    0.928    0.000 pathlib.py:519(__eq__)
+   350301    0.198    0.000    0.904    0.000 pathlib.py:380(with_segments)
+   300200    0.193    0.000    0.834    0.000 pathlib.py:484(_str_normcase)
+    50050    0.065    0.000    0.809    0.000 <frozen _collections_abc>:1032(__contains__)
+  1050002    0.354    0.000    0.772    0.000 {built-in method builtins.any}
+   250252    0.340    0.000    0.716    0.000 pathlib.py:387(_parse_path)
+   200150    0.106    0.000    0.714    0.000 pathlib.py:420(_from_parsed_parts)
+   400402    0.196    0.000    0.673    0.000 pathlib.py:1157(__init__)
+   450402    0.340    0.000    0.539    0.000 pathlib.py:358(__init__)
+    50050    0.028    0.000    0.492    0.000 pathlib.py:450(as_posix)
+    50000    0.079    0.000    0.355    0.000 repository.py:389(decode_source)
+   100100    0.037    0.000    0.323    0.000 pathlib.py:741(parents)
+
+

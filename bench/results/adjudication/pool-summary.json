@@ -1,0 +1,34 @@
+{
+  "groups": 36,
+  "files": 1009,
+  "lines": 264641,
+  "pooled_locations": 39,
+  "sample_locations": 1000,
+  "rows_for_review": 1039,
+  "scanners": {
+    "sentinel": {
+      "valid_locations": 23,
+      "unmappable_matches": 0,
+      "single_run_seconds": 1.7406,
+      "peak_rss_mib": 38.1
+    },
+    "gitleaks": {
+      "valid_locations": 0,
+      "unmappable_matches": 0,
+      "single_run_seconds": 0.8242,
+      "peak_rss_mib": 94.42
+    },
+    "trufflehog": {
+      "valid_locations": 1,
+      "unmappable_matches": 0,
+      "single_run_seconds": 2.6083,
+      "peak_rss_mib": 278.12
+    },
+    "detect-secrets": {
+      "valid_locations": 23,
+      "unmappable_matches": 0,
+      "single_run_seconds": 4.9737,
+      "peak_rss_mib": 26.52
+    }
+  }
+}

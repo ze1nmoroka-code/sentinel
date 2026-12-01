@@ -1,0 +1,7 @@
+#compdef sentinel
+
+_sentinel_completion() {
+  eval $(env _TYPER_COMPLETE_ARGS="${words[1,$CURRENT]}" _SENTINEL_COMPLETE=complete_zsh sentinel)
+}
+
+compdef _sentinel_completion sentinel

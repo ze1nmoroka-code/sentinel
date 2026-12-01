@@ -1,0 +1,16 @@
+title = "Sentinel comparison: default Gitleaks rules plus two explicit formats"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "extra-telegram"
+description = "Telegram bot identifier followed by a bot secret"
+regex = '''\b[0-9]{6,12}:([A-Za-z0-9_-]{35})(?:[^A-Za-z0-9_-]|$)'''
+secretGroup = 1
+
+[[rules]]
+id = "extra-credential-hex"
+description = "Hash-length hexadecimal values in credential-named assignments"
+regex = '''(?i)\b(?:[a-z][a-z0-9_]*_)?(?:password|passwd|pwd|secret|token|api_?key)["']?\s*[:=]\s*["']?([0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{32})\b'''
+secretGroup = 1

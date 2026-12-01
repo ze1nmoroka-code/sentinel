@@ -1,0 +1,7 @@
+include README.md LICENSE CONTRIBUTING.md SECURITY.md VALIDATION.md CHANGELOG.md .pre-commit-hooks.yaml action.yml
+recursive-include packaging *
+recursive-include tests *.py
+recursive-include tools *.py
+recursive-include .github *.yml
+recursive-include bench *.py *.json *.txt *.sha256 *.md *.csv *.toml *.html *.c *.lock
+recursive-include validation *.lock *.json

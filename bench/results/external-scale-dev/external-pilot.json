@@ -1,0 +1,367 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "files": 50000,
+  "tools": [
+    {
+      "tool": "sentinel",
+      "version": "0.1.0",
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "wrong_type": 0,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "negative_fp_per_1000": 500.0,
+      "group_counts": {
+        "gitleaks": [
+          1,
+          1,
+          0
+        ],
+        "trufflehog": [
+          0,
+          0,
+          1
+        ]
+      },
+      "cluster_ci": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.6666666666666666
+        ]
+      ],
+      "runs": [
+        {
+          "elapsed_s": 2.2736025840004004,
+          "peak_rss_mib": 30.5,
+          "run": 1
+        },
+        {
+          "elapsed_s": 2.113569034999273,
+          "peak_rss_mib": 30.49609375,
+          "run": 2
+        },
+        {
+          "elapsed_s": 2.0666974650002885,
+          "peak_rss_mib": 30.48828125,
+          "run": 3
+        },
+        {
+          "elapsed_s": 2.1823233169998275,
+          "peak_rss_mib": 30.48828125,
+          "run": 4
+        },
+        {
+          "elapsed_s": 2.244248349999907,
+          "peak_rss_mib": 30.5,
+          "run": 5
+        },
+        {
+          "elapsed_s": 2.118674466999437,
+          "peak_rss_mib": 30.48828125,
+          "run": 6
+        },
+        {
+          "elapsed_s": 2.2638614899997265,
+          "peak_rss_mib": 30.48828125,
+          "run": 7
+        },
+        {
+          "elapsed_s": 2.3718164210004034,
+          "peak_rss_mib": 30.546875,
+          "run": 8
+        },
+        {
+          "elapsed_s": 2.686448444999769,
+          "peak_rss_mib": 30.578125,
+          "run": 9
+        },
+        {
+          "elapsed_s": 2.2811054260000674,
+          "peak_rss_mib": 30.48828125,
+          "run": 10
+        }
+      ]
+    },
+    {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "wrong_type": 0,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "negative_fp_per_1000": 0.0,
+      "group_counts": {
+        "gitleaks": [
+          1,
+          0,
+          0
+        ],
+        "trufflehog": [
+          0,
+          0,
+          1
+        ]
+      },
+      "cluster_ci": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "runs": [
+        {
+          "elapsed_s": 1.59907289199964,
+          "peak_rss_mib": 107.34375,
+          "run": 1
+        },
+        {
+          "elapsed_s": 1.2476413189997402,
+          "peak_rss_mib": 119.140625,
+          "run": 2
+        },
+        {
+          "elapsed_s": 1.5172817089996897,
+          "peak_rss_mib": 114.91015625,
+          "run": 3
+        },
+        {
+          "elapsed_s": 1.285668794999765,
+          "peak_rss_mib": 118.8828125,
+          "run": 4
+        },
+        {
+          "elapsed_s": 1.3833811260001312,
+          "peak_rss_mib": 113.05859375,
+          "run": 5
+        },
+        {
+          "elapsed_s": 1.5031580120003127,
+          "peak_rss_mib": 106.3046875,
+          "run": 6
+        },
+        {
+          "elapsed_s": 1.3565817549997519,
+          "peak_rss_mib": 118.078125,
+          "run": 7
+        },
+        {
+          "elapsed_s": 1.3946315319999485,
+          "peak_rss_mib": 124.609375,
+          "run": 8
+        },
+        {
+          "elapsed_s": 1.30150176799998,
+          "peak_rss_mib": 122.1328125,
+          "run": 9
+        },
+        {
+          "elapsed_s": 1.2244200049999563,
+          "peak_rss_mib": 121.4765625,
+          "run": 10
+        }
+      ]
+    },
+    {
+      "tool": "trufflehog",
+      "version": "trufflehog 3.100.1",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "wrong_type": 0,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "negative_fp_per_1000": 0.0,
+      "group_counts": {
+        "gitleaks": [
+          0,
+          0,
+          1
+        ],
+        "trufflehog": [
+          1,
+          0,
+          0
+        ]
+      },
+      "cluster_ci": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "runs": [
+        {
+          "elapsed_s": 2.3179970910005068,
+          "peak_rss_mib": 288.125,
+          "run": 1
+        },
+        {
+          "elapsed_s": 2.702191041000333,
+          "peak_rss_mib": 291.5859375,
+          "run": 2
+        },
+        {
+          "elapsed_s": 2.284942198000863,
+          "peak_rss_mib": 285.68359375,
+          "run": 3
+        },
+        {
+          "elapsed_s": 2.283789488000366,
+          "peak_rss_mib": 297.40234375,
+          "run": 4
+        },
+        {
+          "elapsed_s": 2.4601924079997843,
+          "peak_rss_mib": 291.125,
+          "run": 5
+        },
+        {
+          "elapsed_s": 2.501186088000395,
+          "peak_rss_mib": 286.65625,
+          "run": 6
+        },
+        {
+          "elapsed_s": 2.4623488730003373,
+          "peak_rss_mib": 290.98046875,
+          "run": 7
+        },
+        {
+          "elapsed_s": 2.3073878610002794,
+          "peak_rss_mib": 286.9609375,
+          "run": 8
+        },
+        {
+          "elapsed_s": 2.6228560389999984,
+          "peak_rss_mib": 288.9375,
+          "run": 9
+        },
+        {
+          "elapsed_s": 2.5505676679995304,
+          "peak_rss_mib": 299.296875,
+          "run": 10
+        }
+      ]
+    },
+    {
+      "tool": "detect-secrets",
+      "version": "1.5.0",
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "wrong_type": 0,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "negative_fp_per_1000": 500.0,
+      "group_counts": {
+        "gitleaks": [
+          0,
+          1,
+          1
+        ],
+        "trufflehog": [
+          1,
+          0,
+          0
+        ]
+      },
+      "cluster_ci": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "runs": [
+        {
+          "elapsed_s": 4.019789721000052,
+          "peak_rss_mib": 32.08203125,
+          "run": 1
+        },
+        {
+          "elapsed_s": 3.8079487340000924,
+          "peak_rss_mib": 31.98828125,
+          "run": 2
+        },
+        {
+          "elapsed_s": 3.4857094219996725,
+          "peak_rss_mib": 31.9921875,
+          "run": 3
+        },
+        {
+          "elapsed_s": 3.39758602099937,
+          "peak_rss_mib": 31.9921875,
+          "run": 4
+        },
+        {
+          "elapsed_s": 3.2349423539999407,
+          "peak_rss_mib": 31.92578125,
+          "run": 5
+        },
+        {
+          "elapsed_s": 3.5668930640003964,
+          "peak_rss_mib": 32.04296875,
+          "run": 6
+        },
+        {
+          "elapsed_s": 3.928699658000369,
+          "peak_rss_mib": 31.9765625,
+          "run": 7
+        },
+        {
+          "elapsed_s": 3.4429853839992575,
+          "peak_rss_mib": 32.07421875,
+          "run": 8
+        },
+        {
+          "elapsed_s": 3.46392819599987,
+          "peak_rss_mib": 31.984375,
+          "run": 9
+        },
+        {
+          "elapsed_s": 3.4688688460000776,
+          "peak_rss_mib": 31.99609375,
+          "run": 10
+        }
+      ]
+    }
+  ]
+}

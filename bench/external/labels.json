@@ -1,0 +1,22 @@
+[
+  {
+    "file": "gitleaks/aws-placeholder.txt",
+    "line": 1,
+    "type": null
+  },
+  {
+    "file": "gitleaks/aws-bedrock.txt",
+    "line": 1,
+    "type": "aws-bedrock"
+  },
+  {
+    "file": "trufflehog/loopback.html",
+    "line": 1,
+    "type": "uri"
+  },
+  {
+    "file": "trufflehog/no-auth.txt",
+    "line": 1,
+    "type": null
+  }
+]

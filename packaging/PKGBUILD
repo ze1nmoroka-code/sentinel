@@ -1,0 +1,31 @@
+pkgname=sentinel
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Static security auditing for local and GitHub repositories'
+arch=('any')
+license=('MIT')
+depends=('python>=3.12' 'git' 'python-typer' 'python-rich' 'python-pydantic' 'python-packaging' 'python-yaml')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+checkdepends=('python-pytest')
+source=("sentinel-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "sentinel-${pkgver}"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "sentinel-${pkgver}"
+  PYTHONPATH=src pytest -q
+}
+
+package() {
+  cd "sentinel-${pkgver}"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 packaging/sentinel.1 "$pkgdir/usr/share/man/man1/sentinel.1"
+  install -Dm644 packaging/completions/sentinel.bash "$pkgdir/usr/share/bash-completion/completions/sentinel"
+  install -Dm644 packaging/completions/_sentinel "$pkgdir/usr/share/zsh/site-functions/_sentinel"
+  install -Dm644 packaging/completions/sentinel.fish "$pkgdir/usr/share/fish/vendor_completions.d/sentinel.fish"
+}
