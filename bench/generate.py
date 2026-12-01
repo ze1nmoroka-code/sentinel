@@ -236,7 +236,9 @@ def generate(root: Path, seed: int, split="dev", positives=300, negatives=600):
         "contexts": contexts,
         "negative_lines": negative_locations,
     }
-    (root / "ground_truth.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    (root / "ground_truth.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 if __name__ == "__main__":

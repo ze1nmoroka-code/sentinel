@@ -37,7 +37,9 @@ def test_runner_rejects_changed_manifest(tmp_path):
     sample = corpus / "example.txt"
     sample.write_bytes(b"original")
     manifest = tmp_path / "manifest.txt"
-    manifest.write_text(f"{hashlib.sha256(b'original').hexdigest()}  example.txt\n")
+    manifest.write_text(
+        f"{hashlib.sha256(b'original').hexdigest()}  example.txt\n", encoding="utf-8", newline="\n"
+    )
     verify_test_corpus(corpus, manifest)
     sample.write_bytes(b"changed")
     with pytest.raises(ValueError, match="frozen manifest"):

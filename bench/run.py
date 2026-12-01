@@ -264,7 +264,7 @@ def verify_test_corpus(corpus: Path, manifest: Path) -> None:
         for path in sorted(corpus.rglob("*"))
         if path.is_file()
     ]
-    if manifest.read_text() != "\n".join(entries) + "\n":
+    if manifest.read_bytes() != ("\n".join(entries) + "\n").encode("utf-8"):
         raise ValueError("TEST corpus differs from the frozen manifest")
 
 
@@ -296,7 +296,7 @@ def main():
         for seed_dir in sorted(args.corpus.iterdir()):
             if not seed_dir.is_dir() or not seed_dir.name.isdecimal():
                 continue
-            corpus = json.loads((seed_dir / "ground_truth.json").read_text())
+            corpus = json.loads((seed_dir / "ground_truth.json").read_text(encoding="utf-8"))
             if corpus["split"] != args.split or str(corpus["seed"]) != seed_dir.name:
                 raise ValueError("Corpus does not match requested split or seed")
             corpora[seed_dir.name] = corpus
