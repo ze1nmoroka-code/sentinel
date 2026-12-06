@@ -90,7 +90,11 @@ jobs:
           wheels=(dist/*.whl)
           python -m pip install "${wheels[0]}" "pyinstaller==6.22.3" certifi
           python tools/package_binary.py "${{ matrix.platform }}" --output standalone
-          python tools/check_install.py --github-binary standalone
+      - name: Check GitHub scanning on the project repository
+        if: github.repository == 'ze1nmoroka-code/sentinel'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/check_install.py --github-binary standalone
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: standalone-${{ matrix.platform }}
