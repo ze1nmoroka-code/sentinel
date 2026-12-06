@@ -4,6 +4,7 @@ import os
 import pytest
 from typer.testing import CliRunner
 
+from sentinel import __version__
 from sentinel.cli import app
 from sentinel.config import Settings, private_write
 from sentinel.models import Finding, Report, Severity
@@ -50,7 +51,7 @@ def test_exit_codes_and_commands(runner, tmp_path):
     assert runner.invoke(app, ["scan", str(empty / "missing"), "-q"]).exit_code == 2
     assert runner.invoke(app, ["scan", str(empty), "--format", "wrong"]).exit_code == 2
     assert runner.invoke(app, ["report", "../../x"]).exit_code == 2
-    assert runner.invoke(app, ["version"]).stdout.strip() == "0.1.0"
+    assert runner.invoke(app, ["version"]).stdout.strip() == __version__
     assert runner.invoke(app, ["update"]).exit_code == 0
     assert runner.invoke(app, ["--help"]).exit_code == 0
     assert runner.invoke(app, []).exit_code == 0
@@ -97,3 +98,21 @@ def test_private_permissions(tmp_path):
     path = tmp_path / "report.json"
     private_write(path, "{}")
     assert path.stat().st_mode & 0o777 == 0o600
+
+
+def test_interactive_help_demo_and_next_command(runner, monkeypatch, tmp_path):
+    from rich.console import Console
+
+    from sentinel import cli
+
+    monkeypatch.setattr(cli, "console", Console(stderr=True, force_terminal=True, color_system=None))
+    sample = tmp_path / "folder with spaces"
+    sample.mkdir()
+    (sample / "config.py").write_text('APP_NAME = "demo"', encoding="utf-8")
+    result = runner.invoke(app, [], input=f'/help\n/demo\n/scan "{sample}"\n/version\n/exit\n')
+    assert result.exit_code == 0, result.output
+    assert "https://github.com/ze1nmoroka-code/sentinel" in result.output
+    assert "Aws Access Key" in result.output
+    assert "NO ATTENTION-LEVEL FINDINGS" in result.output
+    assert result.output.count("Coverage — history: disabled") == 2
+    assert __version__ in result.stdout

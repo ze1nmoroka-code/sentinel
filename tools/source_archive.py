@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import io
 import tarfile
+import tomllib
 from pathlib import Path
 
 
@@ -11,6 +12,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    version = tomllib.loads((root / "pyproject.toml").read_text("utf-8"))["project"]["version"]
     destination = args.output.resolve()
     if destination == root or root in destination.parents:
         parser.error("Build destination must be outside the source directory")
@@ -27,13 +29,13 @@ def main():
             ):
                 continue
             content = path.read_bytes()
-            info = tarfile.TarInfo("sentinel-0.1.0/" + relative.as_posix())
+            info = tarfile.TarInfo(f"sentinel-{version}/" + relative.as_posix())
             info.size = len(content)
             info.mode = 0o644
             info.mtime = 0
             archive.addfile(info, io.BytesIO(content))
     data = gzip.compress(memory.getvalue(), mtime=0)
-    (destination / "sentinel-0.1.0.tar.gz").write_bytes(data)
+    (destination / f"sentinel-{version}.tar.gz").write_bytes(data)
     checksum = hashlib.sha256(data).hexdigest()
     recipe = (
         (root / "packaging/PKGBUILD")

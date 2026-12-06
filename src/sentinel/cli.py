@@ -1,6 +1,7 @@
 import json
 import logging
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Annotated
 
 import typer
@@ -39,7 +40,7 @@ def save_or_warn(report: Report) -> None:
         console.print("Warning: could not save the report to local state.")
 
 
-def summary(report: Report, verbose: bool = False):
+def summary(report: Report, verbose: bool = False, saved: bool = True):
     console.print(f"SENTINEL {__version__}  |  SECURITY REPORT")
     console.print(safe_text(report.target))
     console.print(
@@ -66,7 +67,11 @@ def summary(report: Report, verbose: bool = False):
     if report.findings:
         console.print(findings)
     if len(report.findings) > (200 if verbose else 30):
-        console.print("Additional findings are available in the saved report.")
+        console.print(
+            "Additional findings are available in the saved report."
+            if saved
+            else "Additional findings omitted. Use --format json for the full report."
+        )
     for warning in report.warnings:
         console.print("Warning: " + safe_text(warning))
     for key, value in report.coverage.items():
@@ -81,29 +86,60 @@ def main(ctx: typer.Context):
     if not console.is_terminal:
         typer.echo(ctx.get_help())
         return
-    console.print(f"SENTINEL {__version__}\nRepository Intelligence & Security Analysis")
-    console.print("1 Scan repository or directory\n2 Previous reports\n3 Configuration\n4 About")
-    option = typer.prompt("Select an option", default="1")
-    if option == "1":
-        target = typer.prompt("GitHub URL or local path")
+    interactive(ctx)
+
+
+def interactive(ctx: typer.Context) -> None:
+    scan_command = ctx.command.get_command(ctx, "scan")
+    assert scan_command is not None
+    console.print(f"Sentinel {__version__} · GitHub secret scanner")
+    console.print("Enter /help for commands or paste a GitHub repository URL.")
+    while True:
         try:
-            result = run_scan(target, Settings.load())
-            save_or_warn(result)
-            summary(result)
-            raise typer.Exit(result.exit_code)
-        except (ValueError, OSError):
-            console.print("Scan failed; check target, access, configuration and resource limits.")
-            raise typer.Exit(2)
-    elif option == "2":
-        history()
-    elif option == "3":
-        config()
-    elif option == "4":
-        console.print(
-            "Static heuristics and OSV dependency checks. No repository code is executed.\nMIT license. Findings require human review."
-        )
-    else:
-        raise typer.Exit(2)
+            entry = input("sentinel> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            console.print()
+            return
+        command, _, target = entry.partition(" ")
+        target = target.strip()
+        if entry.startswith("https://"):
+            command, target = "/scan", entry
+        if not command:
+            continue
+        if command == "/exit" and not target:
+            return
+        if command == "/help" and not target:
+            console.print(
+                "/scan <GitHub URL or local folder>  Scan current files for potential secrets\n"
+                "/demo                              Scan a built-in synthetic example\n"
+                "/version                           Show the installed version\n"
+                "/exit                              Close Sentinel\n"
+                "Example: /scan https://github.com/ze1nmoroka-code/sentinel"
+            )
+        elif command == "/version" and not target:
+            typer.echo(__version__)
+        elif command == "/scan" and target:
+            scan_interactive(ctx, scan_command, target)
+        elif command == "/demo" and not target:
+            with TemporaryDirectory(prefix="sentinel-demo-") as directory:
+                token = "AKIA" + "0123456789ABCDEF"
+                (Path(directory) / "config.py").write_text(f'ACCESS_KEY = "{token}"\n', encoding="utf-8")
+                console.print("Synthetic example. Expected: one AWS access-key finding.")
+                scan_interactive(ctx, scan_command, directory)
+        else:
+            console.print("Enter /help for usage. /scan requires a GitHub URL or local folder.")
+
+
+def scan_interactive(ctx: typer.Context, command, target: str) -> None:
+    if len(target) >= 2 and target[0] == target[-1] and target[0] in ('"', "'"):
+        target = target[1:-1]
+    try:
+        arguments = ["--secrets-only", "--no-history", "--offline", "--no-save", "--", target]
+        with command.make_context("scan", arguments, parent=ctx) as scan_ctx:
+            command.invoke(scan_ctx)
+    except typer.Exit:
+        # Scan status is already printed. Keep the session open for the next command.
+        pass
 
 
 @app.command()
@@ -192,7 +228,7 @@ def scan(
             else:
                 typer.echo(content)
         if not quiet:
-            summary(result, verbose)
+            summary(result, verbose, saved=not no_save)
     except KeyboardInterrupt:
         console.print("Scan interrupted.")
         raise typer.Exit(2)

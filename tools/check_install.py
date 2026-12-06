@@ -1,5 +1,6 @@
 """Check the installed Sentinel command on benign and synthetic inputs."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -31,8 +32,42 @@ def scan(project: Path, expected_code: int) -> tuple[dict[str, Any], str]:
     return json.loads(result.stdout), result.stdout
 
 
+def check_github_archive(directory: Path) -> None:
+    name = "sentinel.exe" if os.name == "nt" else "sentinel"
+    (binary,) = directory.glob(f"sentinel-*/{name}")
+    result = subprocess.run(
+        [
+            str(binary.resolve()),
+            "scan",
+            "https://github.com/ze1nmoroka-code/sentinel",
+            "--secrets-only",
+            "--offline",
+            "--no-history",
+            "--no-save",
+            "--quiet",
+            "--format",
+            "json",
+        ],
+        capture_output=True,
+        encoding="utf-8",
+        timeout=75,
+    )
+    if result.returncode not in (0, 1):
+        raise SystemExit(f"GitHub scan failed: {result.stderr}")
+    report = json.loads(result.stdout)
+    if not report["files_scanned"] or report["coverage"]["sources"] != "completed":
+        raise SystemExit("Expected a complete scan of the project repository.")
+    print(f"PASS: GitHub scan completed with {report['files_scanned']} files")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--github-binary", type=Path)
+    args = parser.parse_args()
     os.environ["PYTHONUTF8"] = "1"
+    if args.github_binary:
+        check_github_archive(args.github_binary)
+        return
     subprocess.run(["sentinel", "version"], check=True, timeout=15)
     with TemporaryDirectory(prefix="sentinel-install-") as directory:
         project = Path(directory) / "project"

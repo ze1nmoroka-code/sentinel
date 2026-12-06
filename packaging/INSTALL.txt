@@ -1,0 +1,12 @@
+Sentinel standalone package
+
+Windows: Extract the ZIP and double-click Install-Sentinel.cmd.
+The equivalent PowerShell command from the extracted folder is
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+
+Linux or macOS: Extract the .tar.gz, open a terminal in the extracted folder and run
+  sh install.sh
+
+Open a new terminal and run sentinel. Type /help to list commands.
+Use /demo to try a synthetic secret without downloading a repository.
+Git must be on PATH to scan a GitHub URL.

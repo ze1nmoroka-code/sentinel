@@ -1,6 +1,35 @@
 # Sentinel
 
-Sentinel is a research scanner focused on recall for credentials in generic contexts. External accuracy evaluation is unfinished. The available external data comprises a four-example DEV pilot and 1,039 pooled positions awaiting classification. These figures do not establish precision or recall on unseen repositories. See the [release DEV rerun](bench/results/release/pilot/external-pilot.md), [pilot reproduction](bench/EXTERNAL.md) and [pool reproduction](bench/HUMAN_REVIEW.md). The synthetic suites are separate [regression studies](bench/README.md).
+[**Download Sentinel for Windows, Linux or macOS**](https://github.com/ze1nmoroka-code/sentinel/releases/latest)
+
+| System | Release archive |
+| --- | --- |
+| Windows x64 | `sentinel-0.2.0-windows-x64.zip` |
+| Linux x64 | `sentinel-0.2.0-linux-x64.tar.gz` |
+| macOS Apple Silicon | `sentinel-0.2.0-macos-arm64.tar.gz` |
+| macOS Intel | `sentinel-0.2.0-macos-x64.tar.gz` |
+
+Extract the archive. On Linux or macOS, run `sh install.sh` from the extracted directory.
+On Windows, double-click `Install-Sentinel.cmd` in the extracted folder.
+The installer adds Sentinel to your user PATH. Open a new terminal and run `sentinel`.
+These packages include Python. Install Git separately to scan GitHub repositories.
+The macOS packages have no Developer ID notarization.
+
+```text
+sentinel> /help
+sentinel> /scan https://github.com/ze1nmoroka-code/sentinel
+sentinel> /demo
+sentinel> /exit
+```
+
+You can also paste a GitHub URL directly. The interactive scan searches for potential
+credentials in current files, hides matched values and skips saving the report.
+Use the CLI for Git history, JSON/SARIF output and automation.
+`/demo` checks a generated synthetic example in a temporary directory.
+
+
+
+Sentinel is a research scanner focused on recall for credentials in generic contexts. External accuracy evaluation is unfinished. The available external data comprises a four-example DEV pilot and 1,039 pooled positions awaiting classification. These figures do not establish precision or recall on unseen repositories. The recorded accuracy and speed comparisons below were measured on the earlier 0.1.0 research build. See the [release DEV rerun](bench/results/release/pilot/external-pilot.md), [pilot reproduction](bench/EXTERNAL.md) and [pool reproduction](bench/HUMAN_REVIEW.md). The synthetic suites are separate [regression studies](bench/README.md).
 
 ## External pilot and limits
 
@@ -26,7 +55,7 @@ The same wheel installs on Windows, Linux, and macOS with Python 3.12 or newer.
 Run these commands in the download directory. On Windows, use `py -3` if `python` is unavailable.
 
 ```sh
-python -m pip install sentinel_security_cli-0.1.0-py3-none-any.whl
+python -m pip install sentinel_security_cli-0.2.0-py3-none-any.whl
 sentinel version
 ```
 

@@ -1,5 +1,7 @@
 import json
 import re
+import ssl
+import sys
 import urllib.error
 import urllib.request
 from urllib.parse import urljoin, urlsplit
@@ -33,7 +35,16 @@ def request_json(url: str, data: dict | None = None, token: str | None = None, l
     payload = json.dumps(data).encode() if data is not None else None
     if payload is not None:
         headers["Content-Type"] = "application/json"
-    opener = urllib.request.build_opener(NoRedirect)
+    handlers = [NoRedirect]
+    if getattr(sys, "frozen", False):
+        # Standalone builds may run without the build Python's certificate store.
+        import certifi
+
+        context = ssl.create_default_context()
+        if not context.get_ca_certs():
+            context.load_verify_locations(cafile=certifi.where())
+        handlers.append(urllib.request.HTTPSHandler(context=context))
+    opener = urllib.request.build_opener(*handlers)
     for _ in range(4):
         request = urllib.request.Request(url, data=payload, headers=headers)
         try:

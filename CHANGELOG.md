@@ -1,5 +1,13 @@
 # Sentinel research revision
 
+## 0.2.0
+
+- Open a command prompt with `sentinel`. Paste a GitHub URL or use `/scan`, and type `/help` for a command list.
+- Run `/demo` for a local synthetic finding that requires no network or credentials.
+- Download standalone packages for Windows x64, Linux x64, and Apple Silicon or Intel macOS.
+- Interactive scans check current files for secrets. The command-line scan retains its existing history and output options.
+
+
 The baseline commit imports the supplied source archive. The history bundle contains the baseline and the changes. The commands below run from the revised repository.
 
 | Issue | Reproduction | Before | After |
