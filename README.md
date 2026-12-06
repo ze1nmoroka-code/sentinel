@@ -21,6 +21,17 @@ The launchers measure individual children. With no `cc`, a fresh, small Python p
 
 ## Install and scan
 
+Download the `.whl` file from [GitHub Releases](https://github.com/ze1nmoroka-code/sentinel/releases).
+The same wheel installs on Windows, Linux, and macOS with Python 3.12 or newer.
+Run these commands in the download directory. On Windows, use `py -3` if `python` is unavailable.
+
+```sh
+python -m pip install sentinel_security_cli-0.1.0-py3-none-any.whl
+sentinel version
+```
+
+To install from a checkout and try the scanner:
+
 ```sh
 python -m pip install .
 sentinel version
