@@ -109,10 +109,50 @@ def test_interactive_help_demo_and_next_command(runner, monkeypatch, tmp_path):
     sample = tmp_path / "folder with spaces"
     sample.mkdir()
     (sample / "config.py").write_text('APP_NAME = "demo"', encoding="utf-8")
-    result = runner.invoke(app, [], input=f'/help\n/demo\n/scan "{sample}"\n/version\n/exit\n')
+    result = runner.invoke(app, [], input=f'/lang en\n/help\n/demo\n/scan "{sample}"\n/version\n/exit\n')
     assert result.exit_code == 0, result.output
     assert "https://github.com/ze1nmoroka-code/sentinel" in result.output
     assert "Aws Access Key" in result.output
     assert "NO ATTENTION-LEVEL FINDINGS" in result.output
     assert result.output.count("Coverage — history: disabled") == 2
     assert __version__ in result.stdout
+
+
+def test_interactive_compare_export(runner, monkeypatch, tmp_path):
+    from pathlib import Path
+
+    from rich.console import Console
+
+    from sentinel import cli, interactive
+
+    monkeypatch.setattr(
+        cli, "console", Console(stderr=True, force_terminal=True, color_system=None, width=120)
+    )
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(interactive, "request_json", lambda url: {"tag_name": "v0.3.0"})
+    result = runner.invoke(
+        app, [], input="/lang uk\n/info\n/demo compare\n/history\n/export\n/save\n/update\n/exit\n"
+    )
+    assert result.exit_code == 0, result.output
+    assert "3 → 0" in result.output and "Останній реліз" in result.output
+    files = list((tmp_path / "Sentinel-Reports").glob("*.html"))
+    assert len(files) == 2
+    assert len(list((tmp_path / "state/sentinel/reports").glob("*.json"))) == 2
+    for file in files:
+        text = file.read_text("utf-8")
+        assert "AKIA" not in text and 'class="bar"' in text
+
+
+@pytest.mark.parametrize("mode,count", [("clean", 0), ("fixed", 0), ("multiple", 3), ("benchmark", 1)])
+def test_interactive_modes(runner, monkeypatch, mode, count, tmp_path):
+    from rich.console import Console
+
+    from sentinel import cli
+
+    monkeypatch.setattr(
+        cli, "console", Console(stderr=True, force_terminal=True, color_system=None, width=120)
+    )
+    result = runner.invoke(app, [], input=f"/demo {mode}\n/exit\n")
+    assert result.exit_code == 0, result.output
+    assert f"Збігів {count}" in result.output
+    assert not (tmp_path / "state/sentinel/reports").exists()

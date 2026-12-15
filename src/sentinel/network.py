@@ -15,6 +15,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def allowed_github_api(url):
+    if url == "https://api.github.com/repos/ze1nmoroka-code/sentinel/releases/latest":
+        return True
     parts = urlsplit(url)
     return (
         parts.scheme == "https"

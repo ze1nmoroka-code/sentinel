@@ -1,7 +1,6 @@
 import json
 import logging
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from typing import Annotated
 
 import typer
@@ -20,6 +19,7 @@ from sentinel.config import (
     state_dir,
 )
 from sentinel.engine import scan as run_scan
+from sentinel.interactive import session
 from sentinel.models import Report
 from sentinel.policy import ScanPolicy, baseline_data, load_baseline, load_ignore, load_rules
 from sentinel.reports import render, safe_text
@@ -86,60 +86,7 @@ def main(ctx: typer.Context):
     if not console.is_terminal:
         typer.echo(ctx.get_help())
         return
-    interactive(ctx)
-
-
-def interactive(ctx: typer.Context) -> None:
-    scan_command = ctx.command.get_command(ctx, "scan")
-    assert scan_command is not None
-    console.print(f"Sentinel {__version__} · GitHub secret scanner")
-    console.print("Enter /help for commands or paste a GitHub repository URL.")
-    while True:
-        try:
-            entry = input("sentinel> ").strip()
-        except (EOFError, KeyboardInterrupt):
-            console.print()
-            return
-        command, _, target = entry.partition(" ")
-        target = target.strip()
-        if entry.startswith("https://"):
-            command, target = "/scan", entry
-        if not command:
-            continue
-        if command == "/exit" and not target:
-            return
-        if command == "/help" and not target:
-            console.print(
-                "/scan <GitHub URL or local folder>  Scan current files for potential secrets\n"
-                "/demo                              Scan a built-in synthetic example\n"
-                "/version                           Show the installed version\n"
-                "/exit                              Close Sentinel\n"
-                "Example: /scan https://github.com/ze1nmoroka-code/sentinel"
-            )
-        elif command == "/version" and not target:
-            typer.echo(__version__)
-        elif command == "/scan" and target:
-            scan_interactive(ctx, scan_command, target)
-        elif command == "/demo" and not target:
-            with TemporaryDirectory(prefix="sentinel-demo-") as directory:
-                token = "AKIA" + "0123456789ABCDEF"
-                (Path(directory) / "config.py").write_text(f'ACCESS_KEY = "{token}"\n', encoding="utf-8")
-                console.print("Synthetic example. Expected: one AWS access-key finding.")
-                scan_interactive(ctx, scan_command, directory)
-        else:
-            console.print("Enter /help for usage. /scan requires a GitHub URL or local folder.")
-
-
-def scan_interactive(ctx: typer.Context, command, target: str) -> None:
-    if len(target) >= 2 and target[0] == target[-1] and target[0] in ('"', "'"):
-        target = target[1:-1]
-    try:
-        arguments = ["--secrets-only", "--no-history", "--offline", "--no-save", "--", target]
-        with command.make_context("scan", arguments, parent=ctx) as scan_ctx:
-            command.invoke(scan_ctx)
-    except typer.Exit:
-        # Scan status is already printed. Keep the session open for the next command.
-        pass
+    session(console, summary)
 
 
 @app.command()

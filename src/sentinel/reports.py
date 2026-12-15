@@ -106,6 +106,15 @@ def render(report: Report, format: str) -> str:
     )
     warnings = "".join(f"<li>{esc(w)}</li>" for w in report.warnings)
     coverage = "".join(f"<li>{esc(k)}: {esc(v)}</li>" for k, v in report.coverage.items())
+    bars = ""
+    for level, color in zip(
+        ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"),
+        ("#fb7185", "#ffa96e", "#f9da78", "#65d9cd", "#80baff"),
+        strict=True,
+    ):
+        n = sum(f.severity == level for f in report.findings)
+        width = 100 * n / max(1, len(report.findings))
+        bars += f'<div class="bar"><b>{level}</b><div><i style="width:{width:.2f}%;background:{color}"></i></div><strong>{n}</strong></div>'
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
@@ -114,9 +123,11 @@ def render(report: Report, format: str) -> str:
 h1{{letter-spacing:.08em}}.meta,p,li{{color:#aab9c9;line-height:1.6}}.score{{font-size:3rem;color:#74d6b0}}
 table{{width:100%;border-collapse:collapse;font-size:14px}}th,td{{text-align:left;padding:1rem;border-bottom:1px solid #32404e;vertical-align:top;overflow-wrap:anywhere}}
 th{{color:#9fb2c8}}.critical td:first-child,.high td:first-child{{color:#ff8a8a}}.medium td:first-child{{color:#f3ce77}}td p{{margin:.5rem 0}}code{{overflow-wrap:anywhere}}
+.bar{{display:grid;grid-template-columns:6em 1fr 4em;gap:1em;align-items:center;margin:.75em 0;font:14px monospace;max-width:820px}}.bar div{{background:#293846;border-radius:8px}}.bar i{{display:block;height:10px;border-radius:8px}}
+@media print{{body,p,li,th,.meta,.score{{background:white;color:black}}body{{margin:0;padding:0}}tr{{break-inside:avoid}}.bar{{print-color-adjust:exact}}}}
 </style></head><body><h1>SENTINEL</h1><p class="meta">Static security review · {esc(report.created)} · v{esc(report.version)}</p>
 <h2>{esc(report.target)}</h2><div class="score">{report.score}/100</div><p>{esc(report.score_explanation)}</p>
 <p>{report.files_scanned} current files · {report.history_files_scanned} historical files · {len(report.findings)} findings · {report.seconds}s</p>
-<h2>Coverage</h2><ul>{coverage}</ul><h2>Warnings</h2><ul>{warnings or "<li>None</li>"}</ul>
+{bars}<h2>Coverage</h2><ul>{coverage}</ul><h2>Warnings</h2><ul>{warnings or "<li>None</li>"}</ul>
 <h2>Findings</h2><table><thead><tr><th>Risk</th><th>Category</th><th>Review</th><th>Location</th><th>Confidence</th></tr></thead>
 <tbody>{rows or '<tr><td colspan="5">No findings within the reported scan scope.</td></tr>'}</tbody></table></body></html>"""

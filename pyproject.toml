@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sentinel-security-cli"
-version = "0.2.1"
+version = "0.3.0"
 description = "Static security auditing for local and GitHub repositories"
 requires-python = ">=3.12"
 license = "MIT"
-dependencies = ["typer>=0.15,<1", "rich>=13,<15", "pydantic>=2.10,<3", "packaging>=24", "PyYAML>=6,<7"]
+dependencies = ["click>=8,<9", "typer>=0.15,<1", "rich>=13,<15", "pydantic>=2.10,<3", "packaging>=24", "PyYAML>=6,<7"]
 
 [project.scripts]
 sentinel = "sentinel.cli:app"
