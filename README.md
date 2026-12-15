@@ -1,5 +1,11 @@
 # Sentinel
 
+[**Завантажити для Windows x64 — Sentinel-Setup.exe**](https://github.com/ze1nmoroka-code/sentinel/releases/download/v0.2.0/Sentinel-Setup.exe)
+
+Запустіть інсталятор подвійним клацанням. Відкрийте Sentinel через ярлик на робочому столі або в меню «Пуск». Введіть `/demo` для демонстрації чи `/help` для довідки.
+
+**Windows x64** · Run the unsigned installer above, then launch Sentinel from the desktop or Start menu. No ZIP extraction, PowerShell or separate Python installation is needed. Windows may show an unknown publisher warning. For the `sentinel` command on PATH, use the ZIP option below.
+
 [**Download Sentinel for Windows, Linux or macOS**](https://github.com/ze1nmoroka-code/sentinel/releases/latest)
 
 | System | Release archive |
@@ -9,9 +15,9 @@
 | macOS Apple Silicon | `sentinel-0.2.0-macos-arm64.tar.gz` |
 | macOS Intel | `sentinel-0.2.0-macos-x64.tar.gz` |
 
-Extract the archive. On Linux or macOS, run `sh install.sh` from the extracted directory.
+**Archive installation** — Extract the archive. On Linux or macOS, run `sh install.sh` from the extracted directory.
 On Windows, double-click `Install-Sentinel.cmd` in the extracted folder.
-The installer adds Sentinel to your user PATH. Open a new terminal and run `sentinel`.
+The archive installer adds Sentinel to your user PATH. Open a new terminal and run `sentinel`.
 These packages include Python. Install Git separately to scan GitHub repositories.
 The macOS packages have no Developer ID notarization.
 
