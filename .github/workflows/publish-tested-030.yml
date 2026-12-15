@@ -1,0 +1,29 @@
+name: Publish verified 0.3.0 artifacts
+on:
+  push:
+    branches: [publish/tested-030]
+    paths: [.github/workflows/publish-tested-030.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      REV: 27c0f25f7c9ae0a247f0ac3db02469572d797535
+      TESTS: '49526067669'
+    steps:
+      - name: Validate successful run and release revision
+        run: |
+          test "$(gh api repos/$GH_REPO/actions/runs/$TESTS --jq '.head_sha + ":" + .conclusion')" = "$REV:success"
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$REV"
+          gh run download "$TESTS" -D out
+          test -s out/standalone-windows-x64/Sentinel-Setup.exe
+          test -s out/standalone-linux-x64/sentinel-0.3.0-linux-x64.tar.gz
+          test -s out/sentinel-dist/sentinel_security_cli-0.3.0-py3-none-any.whl
+          test -s out/standalone-macos-arm64/sentinel-0.3.0-macos-arm64.tar.gz
+          test -s out/standalone-macos-x64/sentinel-0.3.0-macos-x64.tar.gz
+          if gh release view v0.3.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create v0.3.0 --target "$REV" --title "Sentinel 0.3.0 · Interactive Edition" --notes "Windows x64: download Sentinel-Setup.exe. Linux x64: extract the tar.gz and run sh install.sh. Type /menu or /demo compare to start. Use /export open for local HTML reports. The Windows installer is unsigned." out/standalone-*/* out/sentinel-dist/*
