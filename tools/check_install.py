@@ -33,6 +33,7 @@ def scan(project: Path, expected_code: int) -> tuple[dict[str, Any], str]:
 
 
 def check_github_archive(directory: Path) -> None:
+    os.environ.pop("GITHUB_TOKEN", None)
     name = "sentinel.exe" if os.name == "nt" else "sentinel"
     (binary,) = directory.glob(f"sentinel-*/{name}")
     result = subprocess.run(

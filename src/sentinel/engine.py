@@ -1,8 +1,10 @@
 import ast
+import os
 import time
 from collections.abc import Callable
-from contextlib import ExitStack, closing
+from contextlib import ExitStack, closing, nullcontext
 
+from sentinel.archive import archive_sources
 from sentinel.config import Settings
 from sentinel.detectors import default_detectors
 from sentinel.detectors.secrets import SecretDetector
@@ -15,6 +17,7 @@ from sentinel.repository import (
     changed_git_sources,
     git,
     git_sources,
+    github_url,
     local_sources,
     repository,
 )
@@ -148,7 +151,13 @@ def scan(
             )
         return True
 
-    with repository(target, settings, branch, commit, depth) as (root, revision, label), ExitStack() as stack:
+    public = "://" in target and not (history or branch or commit or os.getenv("GITHUB_TOKEN"))
+    context = (
+        nullcontext((None, None, "/".join(github_url(target))))
+        if public
+        else repository(target, settings, branch, commit, depth)
+    )
+    with context as (root, revision, label), ExitStack() as stack:
         reader = None
 
         def snapshot(revision):
@@ -170,7 +179,10 @@ def scan(
             return git(root, args, settings, deadline=deadline)
 
         report.target, report.revision = label, revision
-        if changed:
+        if public:
+            sources = archive_sources(label, settings, report.warnings, report.skipped_files, deadline)
+            report.coverage["scope"] = "GitHub default branch archive (no history)"
+        elif changed:
             sources = changed_git_sources(
                 root, settings, report.warnings, report.skipped_files, diff=diff, deadline=deadline
             )

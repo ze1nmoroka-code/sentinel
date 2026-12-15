@@ -17,6 +17,9 @@ append_once() {
     fi
 }
 
+if command -v fish >/dev/null 2>&1; then
+    append_once "${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/sentinel.fish" 'fish_add_path "$HOME/.local/bin"'
+fi
 case "${SHELL##*/}" in
     fish) append_once "${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/sentinel.fish" 'fish_add_path "$HOME/.local/bin"' ;;
     zsh) append_once "${ZDOTDIR:-$HOME}/.zshrc" 'export PATH="$HOME/.local/bin:$PATH"' ;;
@@ -31,5 +34,5 @@ case "${SHELL##*/}" in
 esac
 printf 'Installed to %s. Open a new terminal and run sentinel.\n' "$bin/sentinel"
 if ! command -v git >/dev/null 2>&1; then
-    printf 'Install Git and add it to PATH to scan GitHub URLs.\n'
+    printf 'Install Git and add it to PATH for history or authenticated scans.\n'
 fi

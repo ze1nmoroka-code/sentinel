@@ -12,5 +12,5 @@ if (($userPath -split ';') -notcontains $destination) {
 }
 Write-Output 'Installed. Close and reopen your terminal and run sentinel.'
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Output 'Install Git and add it to PATH to scan GitHub URLs.'
+    Write-Output 'Install Git and add it to PATH for history or authenticated scans.'
 }
