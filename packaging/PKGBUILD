@@ -1,10 +1,10 @@
 pkgname=sentinel
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Static security auditing for local and GitHub repositories'
 arch=('any')
 license=('MIT')
-depends=('python>=3.12' 'git' 'python-typer' 'python-rich' 'python-pydantic' 'python-packaging' 'python-yaml')
+depends=('python>=3.12' 'git' 'python-click' 'python-typer' 'python-rich' 'python-pydantic' 'python-packaging' 'python-yaml')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('python-pytest')
 source=("sentinel-${pkgver}.tar.gz")

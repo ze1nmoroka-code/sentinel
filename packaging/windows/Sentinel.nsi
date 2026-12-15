@@ -1,12 +1,12 @@
 Unicode true
 RequestExecutionLevel user
-Name "Sentinel 0.2.1"
+Name "Sentinel 0.3.0"
 OutFile "Sentinel-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\Sentinel"
 !include MUI2.nsh
 !include x64.nsh
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\SentinelCLI"
-!define MUI_WELCOMEPAGE_TITLE "Sentinel 0.2.1 • Windows x64"
+!define MUI_WELCOMEPAGE_TITLE "Sentinel 0.3.0 • Windows x64"
 !define MUI_WELCOMEPAGE_TEXT "Майстер встановить Sentinel для вашого облікового запису та створить ярлики на робочому столі й у меню «Пуск».$\r$\n$\r$\nПісля запуску введіть /demo для демонстрації або /help для довідки."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
@@ -37,7 +37,7 @@ Section
   CreateShortcut "$DESKTOP\Sentinel.lnk" "$INSTDIR\sentinel.exe"
   CreateShortcut "$SMPROGRAMS\Sentinel.lnk" "$INSTDIR\sentinel.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SentinelCLI" "DisplayName" "Sentinel CLI"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SentinelCLI" "DisplayVersion" "0.2.1"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SentinelCLI" "DisplayVersion" "0.3.0"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SentinelCLI" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 Section Uninstall

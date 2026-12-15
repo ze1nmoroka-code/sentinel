@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     container: archlinux:base-devel
     steps:
-      - run: pacman -Syu --noconfirm git python python-build python-installer python-setuptools python-wheel python-pytest python-hypothesis python-typer python-rich python-pydantic python-packaging python-yaml
+      - run: pacman -Syu --noconfirm git python python-build python-installer python-setuptools python-wheel python-pytest python-hypothesis python-click python-typer python-rich python-pydantic python-packaging python-yaml
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: |
           python tools/source_archive.py --output /tmp/sentinel-build
@@ -92,7 +92,7 @@ jobs:
           python tools/package_binary.py "${{ matrix.platform }}" --output standalone
       - name: Build and test installation
         if: runner.os == 'Windows'
-        working-directory: standalone/sentinel-0.2.1-windows-x64
+        working-directory: standalone/sentinel-0.3.0-windows-x64
         run: |
           Copy-Item ../../packaging/windows/Sentinel.nsi .
           $compiler = 'C:\Program Files (x86)\NSIS\makensis.exe'
@@ -142,10 +142,10 @@ jobs:
           export SHELL=/usr/bin/fish
           sh sentinel-*-linux-x64/install.sh
           sh sentinel-*-linux-x64/install.sh
-          fish -c 'sentinel version' | grep 0.2.1
+          fish -c 'sentinel version' | grep 0.3.0
 
   release:
-    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Sentinel v0.2.1'))
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Sentinel v0.3.0'))
     needs: [python, arch, standalone, fish]
     runs-on: ubuntu-latest
     permissions:
@@ -166,14 +166,14 @@ jobs:
       - name: Publish the tested distributions
         run: |
           tag="$GITHUB_REF_NAME"
-          if [ "$tag" = main ]; then tag=v0.2.1; fi
+          if [ "$tag" = main ]; then tag=v0.3.0; fi
           test -f "dist/sentinel_security_cli-${tag#v}-py3-none-any.whl"
           gh release create "$tag" --target "$GITHUB_SHA" --generate-notes \
             dist/*.whl dist/*.tar.gz standalone/*.zip standalone/*.tar.gz standalone/*.exe
       - name: Verify the downloadable wheel
         run: |
           tag="$GITHUB_REF_NAME"
-          if [ "$tag" = main ]; then tag=v0.2.1; fi
+          if [ "$tag" = main ]; then tag=v0.3.0; fi
           gh release download "$tag" --pattern '*.whl' --dir downloaded
           cd dist
           for wheel in *.whl; do cmp "$wheel" "../downloaded/$wheel"; done

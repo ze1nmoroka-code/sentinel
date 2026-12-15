@@ -58,7 +58,10 @@ def load_report(report_id: str):
     path = state_dir() / "reports" / f"{report_id}.json"
     if path.is_symlink():
         raise ValueError("Invalid report file")
-    return Report.model_validate_json(path.read_text("utf-8"))
+    report = Report.model_validate_json(path.read_text("utf-8"))
+    if report.id != report_id:
+        raise ValueError("Report ID mismatch")
+    return report
 
 
 def save_config(settings: Settings) -> None:
