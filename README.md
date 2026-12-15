@@ -1,18 +1,18 @@
 # Sentinel
 
-[**Завантажити для Windows x64 — Sentinel-Setup.exe**](https://github.com/ze1nmoroka-code/sentinel/releases/download/v0.2.1/Sentinel-Setup.exe)
+[**Завантажити для Windows x64 — Sentinel-Setup.exe**](https://github.com/ze1nmoroka-code/sentinel/releases/download/v0.3.0/Sentinel-Setup.exe)
 
-Запустіть інсталятор подвійним клацанням. Відкрийте Sentinel через ярлик на робочому столі або в меню «Пуск». Введіть `/demo` для демонстрації чи `/help` для довідки.
+Запустіть інсталятор подвійним клацанням. Відкрийте Sentinel через ярлик на робочому столі або в меню «Пуск». Введіть `/menu` для вибору стрілками або `/demo compare` для демонстрації без інтернету.
 
 **Windows x64** · Run the unsigned installer above, then launch Sentinel from the desktop or Start menu. No ZIP extraction, PowerShell or separate Python installation is needed. Windows may show an unknown publisher warning. Open a new terminal to use `sentinel` from PowerShell.
 
-[**Завантажити для CachyOS / Arch Linux / Ubuntu x64**](https://github.com/ze1nmoroka-code/sentinel/releases/download/v0.2.1/sentinel-0.2.1-linux-x64.tar.gz)
+[**Завантажити для CachyOS / Arch Linux / Ubuntu x64**](https://github.com/ze1nmoroka-code/sentinel/releases/download/v0.3.0/sentinel-0.3.0-linux-x64.tar.gz)
 
 У теці із завантаженим архівом виконайте дві команди без sudo.
 
 ```sh
-tar -xzf sentinel-0.2.1-linux-x64.tar.gz
-sh sentinel-0.2.1-linux-x64/install.sh
+tar -xzf sentinel-0.3.0-linux-x64.tar.gz
+sh sentinel-0.3.0-linux-x64/install.sh
 ```
 
 Відкрийте новий термінал fish, bash або zsh і введіть `sentinel`. Для запуску без перезапуску термінала використайте `~/.local/bin/sentinel`.
@@ -21,16 +21,34 @@ sh sentinel-0.2.1-linux-x64/install.sh
 
 | System | Release archive |
 | --- | --- |
-| Windows x64 | `sentinel-0.2.1-windows-x64.zip` |
-| Linux x64 | `sentinel-0.2.1-linux-x64.tar.gz` |
-| macOS Apple Silicon | `sentinel-0.2.1-macos-arm64.tar.gz` |
-| macOS Intel | `sentinel-0.2.1-macos-x64.tar.gz` |
+| Windows x64 | `sentinel-0.3.0-windows-x64.zip` |
+| Linux x64 | `sentinel-0.3.0-linux-x64.tar.gz` |
+| macOS Apple Silicon | `sentinel-0.3.0-macos-arm64.tar.gz` |
+| macOS Intel | `sentinel-0.3.0-macos-x64.tar.gz` |
 
 **Archive installation** — Extract the archive. On Linux or macOS, run `sh install.sh` from the extracted directory.
 On Windows, double-click `Install-Sentinel.cmd` in the extracted folder.
 The archive installer adds Sentinel to your user PATH. Open a new terminal and run `sentinel`.
 These packages include Python. Interactive public GitHub scans without a configured GITHUB_TOKEN read the default branch ZIP in memory. Archive exclusions may differ from a checkout. Install Git for history, specific revisions or authenticated scans.
 The macOS packages have no Developer ID notarization.
+
+## Інтерактивний режим · 0.3.0
+
+Запустіть `sentinel` без аргументів. Усі наведені команди вводьте після запрошення `sentinel>`.
+
+| Команда | Дія |
+| --- | --- |
+| `/menu`, `/help`, `/clear` | Вибір стрілками ↑ ↓ та Enter, довідка, очищення екрана |
+| `/lang uk`, `/lang en` | Змінити мову меню та зберегти вибір |
+| `/demo compare` | Два сканування тих самих трьох синтетичних файлів. У другому запуску ключі замінені зверненнями до змінних середовища |
+| `/demo clean`, `/demo multiple`, `/demo fixed` | Окремі приклади без справжніх секретів |
+| `/demo benchmark` | Медіана п’яти перевірок одного демонстраційного файлу |
+| `/open`, `/scan` | Вибрати локальну папку або ввести шлях чи URL. За відсутності графічного діалогу введіть шлях вручну |
+| `/history`, `/save`, `/load ID` | Історія поточного сеансу та збережені звіти, запис на диск, відкриття за ID |
+| `/export`, `/export open` | HTML у папці Sentinel-Reports домашнього каталогу. Друга команда також відкриває браузер. Для PDF виберіть друк у браузері |
+| `/info`, `/settings`, `/update` | Система, поточні параметри, перевірка останнього релізу через GitHub |
+
+Після `/demo compare` команди `/save` і `/export` обробляють обидва звіти. Перевірте шляхи та назви файлів перед публікацією звітів. Висновки стосуються лише перевірених файлів.
 
 ```text
 sentinel> /help
@@ -40,7 +58,7 @@ sentinel> /exit
 ```
 
 You can also paste a GitHub URL directly. The interactive scan searches for potential
-credentials in current files, hides matched values and skips saving the report.
+credentials in current files, hides matched values and keeps results in memory unless you use /save or /export.
 Use the CLI for Git history, JSON/SARIF output and automation.
 `/demo` checks a generated synthetic example in a temporary directory.
 
@@ -72,7 +90,7 @@ The same wheel installs on Windows, Linux, and macOS with Python 3.12 or newer.
 Run these commands in the download directory. On Windows, use `py -3` if `python` is unavailable.
 
 ```sh
-python -m pip install sentinel_security_cli-0.2.1-py3-none-any.whl
+python -m pip install sentinel_security_cli-0.3.0-py3-none-any.whl
 sentinel version
 ```
 
