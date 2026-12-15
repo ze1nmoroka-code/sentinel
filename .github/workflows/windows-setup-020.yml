@@ -1,0 +1,46 @@
+name: Publish Windows setup for v0.2.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/windows-setup-020.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare verified Windows package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.2.0 -p sentinel-0.2.0-windows-x64.zip -O win.zip
+          if ((Get-FileHash win.zip).Hash -ne '3b691129e629d94936d59cd41a601d2de0db893a386c82b6f2c6a29cf3361924') { throw 'Wrong archive' }
+          Expand-Archive win.zip package
+          Copy-Item packaging/windows/Sentinel.nsi package
+      - name: Build and test installation
+        working-directory: package
+        run: |
+          $compiler = 'C:\Program Files (x86)\NSIS\makensis.exe'
+          if (!(Test-Path $compiler)) { choco install nsis -y --no-progress }
+          & $compiler /INPUTCHARSET UTF8 Sentinel.nsi
+          if ($LASTEXITCODE) { throw 'Build failed' }
+          $dir = "$env:LOCALAPPDATA\Programs\Sentinel"
+          $proc = Start-Process .\Sentinel-Setup.exe -ArgumentList /S -PassThru -Wait
+          if ($proc.ExitCode) { throw 'Install failed' }
+          if ((Get-FileHash "$dir\sentinel.exe").Hash -ne (Get-FileHash sentinel.exe).Hash) { throw 'Binary mismatch' }
+          & "$dir\sentinel.exe" version
+          if ($LASTEXITCODE) { throw 'Startup failed' }
+          foreach ($folder in 'DesktopDirectory','Programs') {
+            if (!(Test-Path (Join-Path ([Environment]::GetFolderPath($folder)) 'Sentinel.lnk'))) { throw 'Missing shortcut' }
+          }
+          Start-Process "$dir\Uninstall.exe" -ArgumentList /S -Wait
+          if (Test-Path "$dir\sentinel.exe") { throw 'Uninstall failed' }
+      - name: Attach tested installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v0.2.0 package/Sentinel-Setup.exe
