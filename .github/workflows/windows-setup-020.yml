@@ -11,7 +11,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Prepare verified Windows package
@@ -20,7 +20,9 @@ jobs:
         run: |
           gh release download v0.2.0 -p sentinel-0.2.0-windows-x64.zip -O win.zip
           if ((Get-FileHash win.zip).Hash -ne '3b691129e629d94936d59cd41a601d2de0db893a386c82b6f2c6a29cf3361924') { throw 'Wrong archive' }
-          Expand-Archive win.zip package
+          Expand-Archive win.zip extracted
+          New-Item -ItemType Directory package
+          Get-ChildItem extracted -File -Recurse | Where-Object Name -in 'LICENSE','sentinel.exe' | Copy-Item -Destination package
           Copy-Item packaging/windows/Sentinel.nsi package
       - name: Build and test installation
         working-directory: package
